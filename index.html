@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Kardex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="no-print">
+        <h1>Control de Inventario Kardex</h1>
+        <p>Depósito de Piezas</p>
+    </header>
+
+    <main class="container">
+        <!-- Sección de Registro y Movimientos (Se oculta al imprimir) -->
+        <section class="panel-controles no-print">
+            
+            <!-- Formulario 1: Registrar Nueva Pieza -->
+            <div class="card">
+                <h2>1. Registrar Nueva Pieza</h2>
+                <form id="form-pieza">
+                    <div class="form-group">
+                        <label for="codigo-pieza">Código de la Pieza:</label>
+                        <input type="text" id="codigo-pieza" placeholder="Ej. PZ-001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="desc-pieza">Descripción:</label>
+                        <input type="text" id="desc-pieza" placeholder="Ej. Filtro de aceite estándar" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stock-inicial">Existencia Inicial (Opcional):</label>
+                        <input type="number" id="stock-inicial" min="0" value="0">
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="btn-guardar-pieza">Guardar Pieza</button>
+                </form>
+            </div>
+
+            <!-- Formulario 2: Registrar Movimiento -->
+            <div class="card">
+                <h2>2. Registrar Movimiento</h2>
+                <form id="form-movimiento">
+                    <div class="form-group">
+                        <label for="select-pieza-mov">Seleccionar Pieza:</label>
+                        <select id="select-pieza-mov" required>
+                            <option value="">-- Seleccione una pieza --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo-movimiento">Tipo de Movimiento:</label>
+                        <select id="tipo-movimiento" required>
+                            <option value="ENTRADA">Entrada (Compra/Sobrante)</option>
+                            <option value="SALIDA">Salida (Venta/Despacho)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cantidad-mov">Cantidad de Piezas:</label>
+                        <input type="number" id="cantidad-mov" min="1" required>
+                        <span id="error-stock" class="error-message oculto">Stock insuficiente para esta salida.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="detalle-mov">Detalle / Motivo:</label>
+                        <input type="text" id="detalle-mov" placeholder="Ej. Factura #999 / Ajuste fin de año" required>
+                    </div>
+                    <button type="submit" class="btn btn-success" id="btn-registrar-mov">Registrar Movimiento</button>
+                </form>
+            </div>
+
+             <!-- Apartado 3 Nuevo: Inventario Anual -->
+            <div class="card panel-anual">
+                <h2>3. Inventario Anual / Cierre</h2>
+                <p>Procedimiento de cuadre de fin de año. Genera el reporte final y ajusta el sistema al conteo físico real.</p>
+                <div class="form-group">
+                    <label for="conteo-fisico">Cantidad contada físicamente:</label>
+                    <input type="number" id="conteo-fisico" placeholder="Ingrese total contado" min="0">
+                </div>
+                <button type="button" id="btn-ejecutar-cierre" class="btn btn-anual">Ejecutar Cierre de Inventario</button>
+            </div>
+
+        </section>
+
+        <!-- Sección de Consulta Kardex e Inventario General -->
+        <section class="panel-reporte card">
+            <div class="reporte-header">
+                <div>
+                    <h2>Historial de Movimientos (Kardex)</h2>
+                    <p class="solo-impresion">Reporte de Inventario - Yarineth Pineda</p>
+                </div>
+                <button type="button" id="btn-imprimir" class="btn btn-secondary no-print">
+                    🖨️ Imprimir Reporte
+                </button>
+            </div>
+
+            <!-- Filtro de Consulta -->
+            <div class="filtro-bar no-print">
+                <label for="filtro-kardex">Ver historial de:</label>
+                <select id="filtro-kardex">
+                    <option value="TODOS">-- Ver todos los productos --</option>
+                </select>
+            </div>
+
+            <!-- Tabla Kardex -->
+            <div class="table-responsive">
+                <table id="tabla-kardex">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Código</th>
+                            <th>Descripción</th>
+                            <th>Tipo</th>
+                            <th>Detalle</th>
+                            <th>Entrada</th>
+                            <th>Salida</th>
+                            <th>Saldo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-kardex">
+                        <!-- Filas dinámicas -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Resumen General de Existencias -->
+            <div class="inventario-general">
+                <h3>Existencias Actuales en Depósito</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Descripción</th>
+                                <th>Existencia Actual</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-inventario">
+                            <!-- Filas dinámicas -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

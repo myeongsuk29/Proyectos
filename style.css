@@ -1,0 +1,294 @@
+:root {
+    /* Paleta de Colores: Crema y Celeste */
+    --color-fondo: #FDFCF0; /* Crema muy suave */
+    --color-crema-claro: #FFFDF5;
+    --color-texto-principal: #2C3E50; /* Azul oscuro */
+    --color-celeste-primario: #7DCFB6; /* Celeste menta */
+    --color-celeste-hover: #6ac5a9;
+    
+    --color-boton-valido: #27AE60; /* Verde éxito */
+    --color-boton-invalido: #BDC3C7; /* Gris pálido */
+    --color-boton-error: #E74C3C; /* Rojo error */
+
+    --border-color: #dce1e7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto-principal);
+    line-height: 1.5;
+}
+
+header {
+    background-color: var(--color-celeste-primario);
+    color: var(--color-texto-principal);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.panel-controles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--color-crema-claro);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color);
+}
+
+.card h2 {
+    font-size: 1.3rem;
+    color: var(--color-texto-principal);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--color-celeste-primario);
+    padding-bottom: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    color: var(--color-texto-principal);
+}
+
+.form-group input,
+.form-group select,
+.filtro-bar select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: white;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-celeste-primario);
+}
+
+/* --- ESTADOS DE BOTONES --- */
+
+/* Estilo base de botones */
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--color-texto-principal);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+/* Estado Pálido (Por defecto cuando el formulario está incompleto o inválido) */
+form:has(:invalid) .btn,
+.btn-disabled {
+    background-color: var(--color-boton-invalido);
+    opacity: 0.6;
+    cursor: not-allowed;
+    color: #555;
+}
+
+/* Estado Activo (Verde) - Solo para formulario principal y cierre anual */
+form:not(:has(:invalid)) .btn.btn-primary,
+form:not(:has(:invalid)) .btn.btn-success,
+.btn-anual {
+    background-color: var(--color-boton-valido);
+    color: white;
+}
+
+form:not(:has(:invalid)) .btn.btn-primary:hover,
+form:not(:has(:invalid)) .btn.btn-success:hover,
+.btn-anual:hover {
+    background-color: #219150;
+}
+
+/* Estilo especial para el botón de Cierre Anual */
+.btn-anual {
+    background-color: var(--color-celeste-primario); /* Por defecto celeste */
+    color: var(--color-texto-principal);
+    width: auto;
+    margin-top: 1rem;
+}
+
+/* Estado de Error (Rojo) - Se activa por JS */
+.btn-error {
+    background-color: var(--color-boton-error) !important;
+    color: white !important;
+    cursor: not-allowed !important;
+}
+
+.input-error {
+    border-color: var(--color-boton-error) !important;
+    background-color: #fff5f5 !important;
+}
+
+.error-message {
+    color: var(--color-boton-error);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    display: block;
+    font-weight: 600;
+}
+
+.oculto {
+    display: none;
+}
+
+.btn-secondary {
+    background-color: var(--color-texto-principal);
+    color: white;
+    width: auto;
+}
+.btn-secondary:hover { background-color: #3a506b; }
+
+.reporte-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.filtro-bar {
+    background-color: #f0f4f8;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.filtro-bar label {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background-color: white;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--color-celeste-primario);
+    color: var(--color-texto-principal);
+    font-weight: 700;
+}
+
+tr:hover {
+    background-color: #fcf8e3; /* Amarillo pálido al hover */
+}
+
+.badge {
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.badge-entrada { background-color: #d4edda; color: #155724; }
+.badge-salida { background-color: #f8d7da; color: #721c24; }
+.badge-ajuste { background-color: #fff3cd; color: #856404; }
+
+.inventario-general h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-texto-principal);
+}
+
+.solo-impresion {
+    display: none;
+}
+
+/* Estilos de impresión */
+@media print {
+    body {
+        background: white;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .solo-impresion {
+        display: block;
+        font-size: 1rem;
+        color: #333;
+        margin-bottom: 1rem;
+    }
+    .container {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+    .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+    }
+    table {
+        border: 1px solid #ccc;
+        width: 100%;
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 0.5rem;
+    }
+}
